@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Cụ Tính Toán Số Liệu Phương Án</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="title">Công Cụ Tính Toán Số Liệu Phương Án</h1>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" data-target="tab-normal">Đám cháy Bình Thường</button>
+            <button class="tab-btn" data-target="tab-type1">Đám cháy Xăng Dầu</button>
+        </div>
+
+        <!-- TAB: ĐÁM CHÁY BÌNH THƯỜNG -->
+        <div id="tab-normal" class="tab-content active">
+            <div class="content-wrapper">
+                <div class="form-section card">
+                    <h2>Nhập Số Liệu Đầu Vào</h2>
+
+                    <div class="input-group">
+                        <label for="t_bc">Thời gian báo cháy (T<sub>bc</sub> đơn vị phút):</label>
+                        <input type="number" id="t_bc" step="0.1" placeholder="Ví dụ: 1.5">
+                        <small class="help-text">Thời gian từ khi phát sinh cháy đến báo cho lực lượng PCCC.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="l_dist">Khoảng cách đến điểm cháy (L đơn vị km):</label>
+                        <input type="number" id="l_dist" step="0.1" placeholder="Ví dụ: 7">
+                        <small class="help-text">Khoảng cách từ Phòng Cảnh sát PCCC&CNCH đến địa điểm cháy.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="t_tk">Thời gian triển khai (T<sub>tk</sub> đơn vị phút):</label>
+                        <input type="number" id="t_tk" step="0.1" placeholder="Ví dụ: 2">
+                        <small class="help-text">Thời gian triển khai lực lượng phương tiện chữa cháy.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="t_cc">Thời gian chữa cháy (T<sub>cc</sub> đơn vị phút):</label>
+                        <input type="number" id="t_cc" step="1" value="30" placeholder="Ví dụ: 30">
+                        <small class="help-text">Thời gian giả định để dập tắt đám cháy.</small>
+                    </div>
+
+                    <button id="calculate-btn" class="btn">Tính Toán</button>
+                </div>
+
+                <div class="result-section card" id="result-container" style="display: none;">
+                    <h2>Kết Quả Phương Án</h2>
+                    <div id="result-content" class="result-text">
+                        <!-- Nội dung JS sinh ra -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: ĐÁM CHÁY XĂNG DẦU -->
+        <div id="tab-type1" class="tab-content">
+            <div class="content-wrapper">
+                <div class="form-section card">
+                    <h2>Nhập Số Liệu - Đám Cháy Xăng Dầu</h2>
+
+                    <div class="input-group">
+                        <label for="t_bc_2">Thời gian báo cháy (T<sub>bc</sub> đơn vị phút):</label>
+                        <input type="number" id="t_bc_2" step="0.1" placeholder="Ví dụ: 3">
+                        <small class="help-text">Thời gian từ khi phát cháy đến khi nhận được thông tin.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="l_dist_2">Khoảng cách đến điểm cháy (L đơn vị km):</label>
+                        <input type="number" id="l_dist_2" step="0.1" placeholder="Ví dụ: 10">
+                        <small class="help-text">Khoảng cách từ lực lượng chuyên nghiệp đến đám cháy.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="t_tk_2">Thời gian triển khai (T<sub>tk</sub> đơn vị phút):</label>
+                        <input type="number" id="t_tk_2" step="0.1" placeholder="Ví dụ: 2">
+                        <small class="help-text">Thời gian triển khai lực lượng phương tiện chữa cháy.</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="t_cc_2">Thời gian chữa cháy (T<sub>cc</sub> đơn vị phút):</label>
+                        <input type="number" id="t_cc_2" step="1" value="10" placeholder="Ví dụ: 10">
+                        <small class="help-text">Thời gian giả định để dập tắt đám cháy.</small>
+                    </div>
+
+                    <div class="input-group" style="margin-bottom: 30px;">
+                        <label style="display:inline-block; width:150px; ">Chiều dài a (m):</label>
+                        <input type="number" id="a_2" step="0.1" placeholder="Ví dụ: 3.5" style=";">
+                        <label style="display:inline-block; width: 150px;">Chiều rộng b (m):</label>
+                        <input type="number" id="b_2" step="0.1" placeholder="Ví dụ: 8" style=";">
+                        <small class="help-text" style="display:block; margin-top:5px;">Chiều dài và chiều rộng của đám
+                            cháy.</small>
+                    </div>
+                    <button id="calculate-btn-2" class="btn">Tính Toán</button>
+                </div>
+
+                <div class="result-section card" id="result-container-2" style="display: none;">
+                    <h2>Kết Quả Phương Án</h2>
+                    <div id="result-content-2" class="result-text">
+                        <!-- Nội dung JS sinh ra -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
