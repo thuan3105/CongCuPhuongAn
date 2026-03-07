@@ -16,21 +16,22 @@ document.querySelectorAll('.tab-btn').forEach(button => {
 
 document.getElementById('calculate-btn').addEventListener('click', function () {
     const t_bc_input = document.getElementById('t_bc').value;
+    const t_cb_input = document.getElementById('t_cb').value;
     const l_dist_input = document.getElementById('l_dist').value;
     const t_tk_input = document.getElementById('t_tk').value;
     const t_cc_input = document.getElementById('t_cc').value || "30";
 
-    if (!t_bc_input || !l_dist_input || !t_tk_input) {
+    if (!t_bc_input || !t_cb_input || !l_dist_input || !t_tk_input) {
         alert("Vui lòng nhập đầy đủ hoặc kiểm tra lại các thông số đầu vào!");
         return;
     }
 
     const t_bc = parseFloat(t_bc_input);
+    const t_cb = parseFloat(t_cb_input);
     const L = parseFloat(l_dist_input);
     const t_tk = parseFloat(t_tk_input);
     const t_cc = parseFloat(t_cc_input);
 
-    const t_cb = 1; // Thời gian đội xe ra khỏi đơn vị là cố định
     const t_td_sub = L; // L * 60 / 60 = L
 
     const t_td = t_bc + t_cb + t_td_sub + t_tk;
@@ -115,7 +116,7 @@ document.getElementById('calculate-btn').addEventListener('click', function () {
         <p class="indent-1">&tau;<sub>bc</sub> : Thời gian báo cháy là thời gian từ khi phát sinh cháy đến khi phát hiện có cháy và báo cho lực lượng phòng cháy và chữa cháy chuyên nghiệp (phút);<br>
         &tau;<sub>bc</sub> = ${formatNum(t_bc)} (phút).</p>
         
-        <p class="indent-1">&tau;<sub>cb</sub> : Thời gian đội chữa cháy chuyên nghiệp khi nhận được tin báo cháy cho đến khi xuất xe ra khỏi đơn vị (phút); &tau;<sub>cb</sub> = 1 (phút).</p>
+        <p class="indent-1">&tau;<sub>cb</sub> : Thời gian đội chữa cháy chuyên nghiệp khi nhận được tin báo cháy cho đến khi xuất xe ra khỏi đơn vị (phút); &tau;<sub>cb</sub> = ${formatNum(t_cb)} (phút).</p>
         
         <p class="indent-1">&tau;<sub>tđ</sub>: Thời gian trên đường đến đám cháy<br>
         &tau;<sub>tđ</sub> = L.60/60 = ${formatNum(L)}*60/60 = ${formatNum(t_td_sub)} (phút).</p>
@@ -123,7 +124,7 @@ document.getElementById('calculate-btn').addEventListener('click', function () {
         <p class="indent-1">&tau;<sub>tk</sub>: Thời gian triển khai lực lượng phương tiện chữa cháy.<br>
         &tau;<sub>tk</sub> = ${formatNum(t_tk)} (phút).</p>
         
-        <p>- Như vậy: &tau;<sub>td</sub> = &tau;<sub>bc</sub> + &tau;<sub>cb</sub> + &tau;<sub>tđ</sub> + &tau;<sub>tk</sub> = <span class="highlight">${formatNum(t_bc)} + 1 + ${formatNum(t_td_sub)} + ${formatNum(t_tk)} = ${formatNum(t_td)} (phút)</span></p>
+        <p>- Như vậy: &tau;<sub>td</sub> = &tau;<sub>bc</sub> + &tau;<sub>cb</sub> + &tau;<sub>tđ</sub> + &tau;<sub>tk</sub> = <span class="highlight">${formatNum(t_bc)} + ${formatNum(t_cb)} + ${formatNum(t_td_sub)} + ${formatNum(t_tk)} = ${formatNum(t_td)} (phút)</span></p>
         
         <p>- Xác định khoảng cách lan truyền của đám cháy</p>
         <p class="indent-1">t<sub>1</sub> = ${formatNum(t1)} phút</p>
@@ -172,25 +173,26 @@ document.getElementById('calculate-btn').addEventListener('click', function () {
 
 document.getElementById('calculate-btn-2').addEventListener('click', function () {
     const t_bc_input = document.getElementById('t_bc_2').value;
+    const t_cb_input = document.getElementById('t_cb_2').value;
     const l_dist_input = document.getElementById('l_dist_2').value;
     const t_tk_input = document.getElementById('t_tk_2').value;
     const t_cc_input = document.getElementById('t_cc_2').value || "10";
     const a_input = document.getElementById('a_2').value;
     const b_input = document.getElementById('b_2').value;
 
-    if (!t_bc_input || !l_dist_input || !t_tk_input || !a_input || !b_input) {
+    if (!t_bc_input || !t_cb_input || !l_dist_input || !t_tk_input || !a_input || !b_input) {
         alert("Vui lòng nhập đầy đủ hoặc kiểm tra lại các thông số đầu vào!");
         return;
     }
 
     const t_bc = parseFloat(t_bc_input);
+    const t_cb = parseFloat(t_cb_input);
     const L = parseFloat(l_dist_input);
     const t_tk = parseFloat(t_tk_input);
     const t_cc = parseFloat(t_cc_input);
     const a = parseFloat(a_input);
     const b = parseFloat(b_input);
 
-    const t_cb = 1;
     const t_td_sub = L;
 
     const t_td = t_bc + t_cb + t_td_sub + t_tk;
@@ -264,10 +266,10 @@ document.getElementById('calculate-btn-2').addEventListener('click', function ()
         <p class="indent-1">Thời gian cháy tự do: &tau;<sub>td</sub> = &tau;<sub>bc</sub> + &tau;<sub>cb</sub> + &tau;<sub>tđ</sub> + &tau;<sub>tk</sub></p>
         <p>Trong đó:</p>
         <p class="indent-1">Thời gian từ khi phát cháy đến khi lực lượng chuyên nghiệp nhận được thông tin: &tau;<sub>bc</sub> = ${formatNum(t_bc)} (phút).</p>
-        <p class="indent-1">Thời gian nhận tin, xuất xe: &tau;<sub>cb</sub> = 1 (phút).</p>
+        <p class="indent-1">Thời gian nhận tin, xuất xe: &tau;<sub>cb</sub> = ${formatNum(t_cb)} (phút).</p>
         <p class="indent-1">Thời gian trên đường: &tau;<sub>tđ</sub> = L.60 / V = ${formatNum(L)}.60 / 60 = ${formatNum(t_td_sub)} (phút).</p>
         <p class="indent-1">Thời gian triển khai: &tau;<sub>tk</sub> = ${formatNum(t_tk)} (phút).</p>
-        <p>Vậy: &tau;<sub>td</sub> = ${formatNum(t_bc)} + 1 + ${formatNum(t_td_sub)} + ${formatNum(t_tk)} = <span class="highlight">${formatNum(t_td)} (phút)</span>.</p>
+        <p>Vậy: &tau;<sub>td</sub> = ${formatNum(t_bc)} + ${formatNum(t_cb)} + ${formatNum(t_td_sub)} + ${formatNum(t_tk)} = <span class="highlight">${formatNum(t_td)} (phút)</span>.</p>
         
         <p>- <span class="italic bold">Xác định khoảng cách lan truyền của đám cháy (R<sub>lt</sub>)</span></p>
         <p class="indent-1">Vì &tau;<sub>td</sub> > 10 phút nên: Khoảng cách lan truyền của đám cháy: R<sub>lt</sub> = 0,5 . v<sub>1</sub> . t<sub>1</sub> + v<sub>1</sub> . t<sub>2</sub></p>
